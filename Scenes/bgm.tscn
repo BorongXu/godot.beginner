@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwpbypjy4lkk"]
+
+[ext_resource type="AudioStream" uid="uid://ypfnexgm3yr" path="res://AssetBundle/Audio/BGM.ogg" id="1_2kasm"]
+
+[node name="BGM" type="AudioStreamPlayer"]
+stream = ExtResource("1_2kasm")
+volume_db = -3.0
+autoplay = true

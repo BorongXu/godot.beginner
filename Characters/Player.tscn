@@ -1,0 +1,209 @@
+[gd_scene load_steps=29 format=3 uid="uid://mvg2lgjjm2tl"]
+
+[ext_resource type="Texture2D" uid="uid://bnx27qfea3hby" path="res://AssetBundle/Sprites/Foxy.png" id="1_lgt04"]
+[ext_resource type="Script" uid="uid://c0n2bfowtbvwy" path="res://Scripts/player.gd" id="1_oo13o"]
+[ext_resource type="PackedScene" uid="uid://jwjajg2731fy" path="res://Characters/bullet.tscn" id="2_1ju47"]
+[ext_resource type="AudioStream" uid="uid://c615ykbip00dj" path="res://AssetBundle/Audio/Gun.mp3" id="4_ynroq"]
+[ext_resource type="AudioStream" uid="uid://bl4tm4j1hysew" path="res://AssetBundle/Audio/GameOver.mp3" id="5_v6d5b"]
+[ext_resource type="AudioStream" uid="uid://cfa1vnqii2326" path="res://AssetBundle/Audio/Running.mp3" id="6_55lj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8u7c"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(0, 256, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lli6r"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(33, 256, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wf5q"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(66, 256, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r52jx"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(99, 256, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijtlc"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(132, 256, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbcqo"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(165, 256, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3c51y"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(0, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2brrg"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(33, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn4pq"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(66, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_raa3c"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(99, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pihf"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(0, 64, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3bgu"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(33, 64, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwlvs"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(66, 64, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x35ji"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(99, 64, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo13o"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(0, 32, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ju47"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(33, 32, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynroq"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(66, 32, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6d5b"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(99, 32, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55lj8"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(132, 32, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhb0e"]
+atlas = ExtResource("1_lgt04")
+region = Rect2(165, 32, 33, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tp31j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8u7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lli6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wf5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r52jx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijtlc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbcqo")
+}],
+"loop": true,
+"name": &"game_over",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3c51y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2brrg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fn4pq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_raa3c")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pihf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3bgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwlvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x35ji")
+}],
+"loop": true,
+"name": &"move_horizontal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo13o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ju47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynroq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6d5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55lj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhb0e")
+}],
+"loop": true,
+"name": &"move_vertical",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oo13o"]
+radius = 13.0
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("animator")]
+script = ExtResource("1_oo13o")
+animator = NodePath("AnimatedSprite2D")
+bullet_scene = ExtResource("2_1ju47")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_tp31j")
+animation = &"game_over"
+autoplay = "idle"
+frame_progress = 0.484039
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_oo13o")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="FireSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ynroq")
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_v6d5b")
+volume_db = 8.0
+
+[node name="RunningSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_55lj8")
+volume_db = 8.0
+
+[node name="RestartTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_fire"]
+[connection signal="timeout" from="RestartTimer" to="." method="_reload_scene"]

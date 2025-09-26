@@ -1,0 +1,147 @@
+[gd_scene load_steps=22 format=3 uid="uid://dob2pv8dukcvm"]
+
+[ext_resource type="Script" uid="uid://bhilw2vtfn2cq" path="res://Scripts/enemy.gd" id="1_mjsnn"]
+[ext_resource type="Texture2D" uid="uid://crb5pmvaybihb" path="res://AssetBundle/Sprites/Slimer.png" id="1_vn85f"]
+[ext_resource type="Texture2D" uid="uid://d4mhnjiesv68p" path="res://AssetBundle/Sprites/SlimerDeath.png" id="2_fyw3m"]
+[ext_resource type="AudioStream" uid="uid://svm1agotkpgm" path="res://AssetBundle/Audio/EnemyDeath.mp3" id="4_q81ni"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pp4f"]
+atlas = ExtResource("2_fyw3m")
+region = Rect2(0, 0, 64, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nxbk"]
+atlas = ExtResource("2_fyw3m")
+region = Rect2(64, 0, 64, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2au7"]
+atlas = ExtResource("2_fyw3m")
+region = Rect2(128, 0, 64, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fq3a8"]
+atlas = ExtResource("2_fyw3m")
+region = Rect2(192, 0, 64, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l55mo"]
+atlas = ExtResource("2_fyw3m")
+region = Rect2(256, 0, 64, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqeot"]
+atlas = ExtResource("2_fyw3m")
+region = Rect2(320, 0, 64, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i6el"]
+atlas = ExtResource("2_fyw3m")
+region = Rect2(384, 0, 64, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjsnn"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(0, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyw3m"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(41, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q81ni"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(82, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guk0n"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(123, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81ils"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(164, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b34nh"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(205, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgclt"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(246, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dt2pq"]
+atlas = ExtResource("1_vn85f")
+region = Rect2(287, 0, 41, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0pp4f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pp4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8nxbk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2au7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fq3a8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l55mo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqeot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2i6el")
+}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjsnn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fyw3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q81ni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guk0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81ils")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b34nh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgclt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dt2pq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8nxbk"]
+radius = 12.0
+
+[node name="Slime" type="Area2D"]
+script = ExtResource("1_mjsnn")
+slime_speed = -50.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -10)
+sprite_frames = SubResource("SpriteFrames_0pp4f")
+animation = &"death"
+autoplay = "default"
+frame_progress = 0.479619
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8nxbk")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_q81ni")
+
+[connection signal="area_entered" from="." to="." method="_get_shoted"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
